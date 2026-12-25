@@ -23,9 +23,9 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack the approved app archive
         run: |
-          echo "ff1900c28e173e10fec9a5acb2214d9a6b30915fc2a9c1cbfd12f94aef97f546  GITHUB_PAGES_READY_V5_1727.zip" | sha256sum -c -
+          echo "e78e34453139837e5eb05b1ce28c29aeabd9ee7cb6bad6ac6989711a3978d666  PWA_MOBILE_UI_V6_1747_DEPLOY.zip" | sha256sum -c -
           mkdir -p site
-          unzip -q GITHUB_PAGES_READY_V5_1727.zip -d site
+          unzip -q PWA_MOBILE_UI_V6_1747_DEPLOY.zip -d site
           test -f site/index.html
           test -f site/cash.html
           test -f site/sw.js
