@@ -23,12 +23,13 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack the approved app archive
         run: |
-          echo "e78e34453139837e5eb05b1ce28c29aeabd9ee7cb6bad6ac6989711a3978d666  PWA_MOBILE_UI_V6_1747_DEPLOY.zip" | sha256sum -c -
+          echo "3a593ec5aeebd0d5ff17967784881ab17557e238cd2e888f874d5989efb84c6a PWA_MOBILE_UI_V7_1812_DEPLOY.zip" | sha256sum -c -
           mkdir -p site
-          unzip -q PWA_MOBILE_UI_V6_1747_DEPLOY.zip -d site
+          unzip -q PWA_MOBILE_UI_V7_1812_DEPLOY.zip -d site
           test -f site/index.html
           test -f site/cash.html
           test -f site/sw.js
+          test -f site/diagnostics.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
