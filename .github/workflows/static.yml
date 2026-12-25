@@ -1,0 +1,40 @@
+name: Deploy Marshrut to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the approved app archive
+        run: |
+          echo "ff1900c28e173e10fec9a5acb2214d9a6b30915fc2a9c1cbfd12f94aef97f546  GITHUB_PAGES_READY_V5_1727.zip" | sha256sum -c -
+          mkdir -p site
+          unzip -q GITHUB_PAGES_READY_V5_1727.zip -d site
+          test -f site/index.html
+          test -f site/cash.html
+          test -f site/sw.js
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
