@@ -23,9 +23,9 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack the approved app archive
         run: |
-          echo "d198745097d6fb623514efa5f36ba6d67a676e51d1bbc8d7972fb5eb144a0d73 PWA_MOBILE_UI_V8_1850_DEPLOY.zip" | sha256sum -c -
+          echo "81b4dc50709cfa429a58ba80a04aa24866fc8d80fb33df1c1aad6b0abff0e5ef PWA_MOBILE_UI_F2_RELEASE_2130_DEPLOY.zip" | sha256sum -c -
           mkdir -p site
-          unzip -q PWA_MOBILE_UI_V8_1850_DEPLOY.zip -d site
+          unzip -q PWA_MOBILE_UI_F2_RELEASE_2130_DEPLOY.zip -d site
           test -f site/index.html
           test -f site/cash.html
           test -f site/sw.js
